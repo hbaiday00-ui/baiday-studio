@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baiday Studio – Personalized Birthday Flyers</title>
+    <meta name="description"
+        content="Create stunning personalized birthday flyers in seconds. Choose a template, add your photo and details, and download instantly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="main-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo" onclick="App.show('home')">
+                    <span class="logo-emoji">🎂</span>
+                    <span class="logo-text">Baiday Studio</span>
+                </div>
+                <nav class="nav">
+                    <a href="#" class="nav-link" onclick="App.show('home');return false;">Home</a>
+                    <a href="#" class="nav-link" onclick="App.show('templates');return false;">Templates</a>
+                    <a href="#" class="nav-link nav-admin" onclick="App.show('admin-login');return false;">Admin</a>
+                    <!-- Customer links -->
+                    <a href="#" id="nav-signin" class="nav-link nav-signin"
+                        onclick="App.show('customer-login');return false;">Sign In</a>
+                    <a href="#" id="nav-dashboard" class="nav-link nav-dash hidden"
+                        onclick="CustomerDash.show();return false;">
+                        👤 <span id="nav-username">Account</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== VIEW: HOME ===== -->
+    <section id="view-home" class="view active">
+        <div class="hero">
+            <div class="hero-glow"></div>
+            <div class="container hero-content">
+                <div class="hero-badge">✨ Premium Flyer Creator</div>
+                <h1 class="hero-title">Create Stunning<br><span class="gradient-text">Birthday Flyers</span><br>In
+                    Seconds</h1>
+                <p class="hero-sub">Upload your photo, pick a beautiful template, add your personal message — download
+                    and share your flyer instantly.</p>
+                <div class="hero-btns">
+                    <button class="btn btn-primary btn-lg" onclick="App.show('templates')">Create Your Flyer
+                        &rarr;</button>
+                    <button class="btn btn-ghost btn-lg"
+                        onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})">How It
+                        Works</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-n">500+</span><span class="stat-l">Happy Customers</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-n">3+</span><span class="stat-l">Templates</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Customizable</span></div>
+                </div>
+            </div>
+        </div>
+
+        <section id="how-it-works" class="section">
+            <div class="container">
+                <div class="section-head">
+                    <h2>How It Works</h2>
+                    <p>Three simple steps to your perfect birthday flyer</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <div class="step-icon">🎨</div>
+                        <h3>Choose a Template</h3>
+                        <p>Browse our collection of professionally designed birthday flyer templates.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">02</div>
+                        <div class="step-icon">📸</div>
+                        <h3>Add Your Details</h3>
+                        <p>Upload your photo, enter your name, birthday date, and personal message.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">03</div>
+                        <div class="step-icon">⬇️</div>
+                        <h3>Download &amp; Share</h3>
+                        <p>Preview your flyer and download it instantly as a high-quality image.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Our Templates</h2>
+                    <p>Professionally designed for every celebration style</p>
+                </div>
+                <div class="home-templates-grid" id="home-template-grid"></div>
+                <div style="text-align:center;margin-top:2.5rem">
+                    <button class="btn btn-primary" onclick="App.show('templates')">View All Templates &rarr;</button>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ===== VIEW: TEMPLATES ===== -->
+    <section id="view-templates" class="view">
+        <div class="container">
+            <div class="page-head">
+                <h1>Choose Your Template</h1>
+                <p>Select the perfect design for your birthday flyer</p>
+            </div>
+            <div class="templates-grid" id="templates-grid"></div>
+        </div>
+    </section>
+
+    <!-- ===== VIEW: CUSTOMIZE ===== -->
+    <section id="view-customize" class="view">
+        <div class="container">
+            <div class="page-head">
+                <h1>Customize Your Flyer</h1>
+                <p>Fill in your details to create a unique birthday flyer</p>
+            </div>
+            <div class="customize-layout">
+
+                <!-- Form Panel -->
+                <div class="form-panel">
+                    <div class="form-card">
+                        <h3>Your Details</h3>
+
+                        <!-- Photo Upload -->
+                        <div class="form-group">
+                            <label>Your Photo</label>
+                            <div class="upload-area" id="upload-area"
+                                onclick="document.getElementById('photo-input').click()">
+                                <div id="upload-ph">
+                                    <div class="upload-icon">📸</div>
+                                    <p>Click to upload your photo</p><span>JPG or PNG</span>
+                                </div>
+                                <img id="photo-thumb" class="hidden" alt="Preview">
+                            </div>
+                            <input type="file" id="photo-input" accept="image/*" class="hidden"
+                                onchange="App.onPhoto(event)">
+                        </div>
+
+                        <!-- Photo Controls (shown after upload) -->
+                        <div id="photo-controls" class="photo-controls hidden">
+                            <div class="photo-controls-head">
+                                <span>🖼️ Photo Position &amp; Zoom</span>
+                                <button class="btn btn-ghost btn-sm" onclick="App.resetPhotoPos()">↺ Reset</button>
+                            </div>
+                            <div class="photo-ctrl-row">
+                                <label>← X →</label>
+                                <input type="range" id="ctrl-x" min="-200" max="200" value="0" class="ctrl-slider"
+                                    oninput="App.updatePhotoPos()">
+                            </div>
+                            <div class="photo-ctrl-row">
+                                <label>↑ Y ↓</label>
+                                <input type="range" id="ctrl-y" min="-200" max="200" value="0" class="ctrl-slider"
+                                    oninput="App.updatePhotoPos()">
+                            </div>
+                            <div class="photo-ctrl-row">
+                                <label>🔍 Zoom</label>
+                                <input type="range" id="ctrl-z" min="50" max="300" value="100" class="ctrl-slider"
+                                    oninput="App.updatePhotoPos()">
+                            </div>
+                            <button id="remove-bg-btn" class="btn btn-outline btn-sm full-width"
+                                onclick="App.removeBg()" style="margin-top:.5rem">✂️ Remove Background</button>
+                        </div>
+
+                        <!-- Name -->
+                        <div class="form-group">
+                            <label for="inp-name">Full Name</label>
+                            <input type="text" id="inp-name" class="form-input" placeholder="Enter name"
+                                oninput="App.updatePreview()">
+                        </div>
+
+                        <!-- DOB – Day + Month only -->
+                        <div class="form-group">
+                            <label>Birthday (Day &amp; Month)</label>
+                            <div class="dob-row">
+                                <select id="inp-dob-day" class="form-input" onchange="App.updatePreview()">
+                                    <option value="">Day</option>
+                                </select>
+                                <select id="inp-dob-month" class="form-input" onchange="App.updatePreview()">
+                                    <option value="">Month</option>
+                                    <option value="January">January</option>
+                                    <option value="February">February</option>
+                                    <option value="March">March</option>
+                                    <option value="April">April</option>
+                                    <option value="May">May</option>
+                                    <option value="June">June</option>
+                                    <option value="July">July</option>
+                                    <option value="August">August</option>
+                                    <option value="September">September</option>
+                                    <option value="October">October</option>
+                                    <option value="November">November</option>
+                                    <option value="December">December</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Birthday Message -->
+                        <div class="form-group">
+                            <label for="inp-msg">Birthday Message</label>
+                            <div class="msg-row">
+                                <textarea id="inp-msg" class="form-input form-textarea"
+                                    placeholder="e.g., May all your dreams come true!"
+                                    oninput="App.updatePreview();App.countChars()" maxlength="160"></textarea>
+                            </div>
+                            <div class="msg-footer">
+                                <span class="char-count"><span id="char-n">0</span>/160</span>
+                                <button class="btn btn-ghost btn-sm" onclick="App.openWishModal()">✨ Generate
+                                    Wish</button>
+                            </div>
+                        </div>
+
+                        <!-- Template -->
+                        <div class="form-group">
+                            <label>Template</label>
+                            <div class="chosen-template" id="chosen-template"></div>
+                            <button class="btn btn-ghost btn-sm" onclick="App.show('templates')"
+                                style="margin-top:.5rem">Change Template</button>
+                        </div>
+
+                        <button class="btn btn-primary btn-lg full-width" onclick="App.generateFlyer()"
+                            style="margin-top:1.5rem">✨ Generate My Flyer</button>
+                    </div>
+                </div>
+
+                <!-- Preview Panel -->
+                <div class="preview-panel">
+                    <div class="preview-card">
+                        <h3>Live Preview</h3>
+                        <div class="canvas-wrap">
+                            <canvas id="flyer-canvas" width="600" height="800"></canvas>
+                            <div class="canvas-ph" id="canvas-ph">
+                                <div>🎂</div>
+                                <p>Your flyer preview will appear here</p>
+                                <span>Fill in your details on the left</span>
+                            </div>
+                        </div>
+                        <div class="preview-btns hidden" id="preview-btns">
+                            <button class="btn btn-success btn-lg" onclick="App.openDownloadModal()">⬇️ Download
+                                Flyer</button>
+                            <button class="btn btn-outline" onclick="App.submitOrder()">📤 Submit Order</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIEW: SUCCESS ===== -->
+    <section id="view-success" class="view">
+        <div class="container">
+            <div class="success-box">
+                <div class="success-icon">🎉</div>
+                <h1>Order Submitted!</h1>
+                <p>Your birthday flyer order has been received. Check the admin panel for details.</p>
+                <div id="success-info" class="success-info"></div>
+                <div class="success-btns">
+                    <button class="btn btn-primary" onclick="App.openDownloadModal()">⬇️ Download Your Flyer</button>
+                    <button class="btn btn-ghost" onclick="App.show('home')">Create Another</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIEW: CUSTOMER LOGIN ===== -->
+    <section id="view-customer-login" class="view">
+        <div class="container">
+            <div class="auth-wrap">
+                <div class="auth-card">
+                    <div class="auth-icon">🎂</div>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your Baiday Studio account</p>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="li-email">Email Address</label>
+                            <input type="email" id="li-email" class="form-input" placeholder="you@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="li-pw">Password</label>
+                            <input type="password" id="li-pw" class="form-input" placeholder="••••••••" required>
+                        </div>
+                        <div class="error-msg hidden" id="login-error"></div>
+                        <button type="submit" class="btn btn-primary full-width" style="margin-top:1rem">Sign
+                            In</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#"
+                            onclick="App.show('customer-signup');return false;">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIEW: CUSTOMER SIGNUP ===== -->
+    <section id="view-customer-signup" class="view">
+        <div class="container">
+            <div class="auth-wrap">
+                <div class="auth-card auth-card-wide">
+                    <div class="auth-icon">✨</div>
+                    <h2>Create Account</h2>
+                    <p>Join Baiday Studio to save and track your orders</p>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="su-name">Full Name</label>
+                                <input type="text" id="su-name" class="form-input" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="su-age">Your Age</label>
+                                <input type="number" id="su-age" class="form-input" placeholder="e.g. 25" min="1"
+                                    max="120" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="su-email">Email Address</label>
+                            <input type="email" id="su-email" class="form-input" placeholder="you@email.com" required>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="su-pw">Password</label>
+                                <input type="password" id="su-pw" class="form-input" placeholder="Min. 6 chars"
+                                    required>
+                            </div>
+                            <div class="form-group">
+                                <label for="su-cpw">Confirm Password</label>
+                                <input type="password" id="su-cpw" class="form-input" placeholder="Repeat password"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="error-msg hidden" id="signup-error"></div>
+                        <button type="submit" class="btn btn-primary full-width" style="margin-top:1rem">Create
+                            Account</button>
+                    </form>
+                    <p class="auth-switch">Already have an account? <a href="#"
+                            onclick="App.show('customer-login');return false;">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIEW: CUSTOMER DASHBOARD ===== -->
+    <section id="view-customer-dashboard" class="view">
+        <div class="cdash-layout">
+            <aside class="cdash-sidebar">
+                <div class="admin-brand"><span>🎂</span><span>My Account</span></div>
+                <nav class="admin-nav">
+                    <a href="#" class="cdash-link admin-link active" data-ctab="profile"
+                        onclick="CustomerDash.tab('profile',this);return false;"><span>👤</span>Profile</a>
+                    <a href="#" class="cdash-link admin-link" data-ctab="orders"
+                        onclick="CustomerDash.tab('orders',this);return false;"><span>📋</span>My Orders</a>
+                    <a href="#" class="cdash-link admin-link"
+                        onclick="App.show('templates');return false;"><span>🎨</span>New Flyer</a>
+                </nav>
+                <button class="btn btn-ghost admin-logout" onclick="CustomerAuth.logout()">🚪 Logout</button>
+            </aside>
+            <main class="admin-main">
+                <div class="cdash-tab active" id="cdash-profile">
+                    <h2>My Profile</h2>
+                    <div id="cdash-profile-body"></div>
+                </div>
+                <div class="cdash-tab" id="cdash-orders">
+                    <h2>My Orders</h2>
+                    <div id="cdash-orders-body"></div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- ===== VIEW: ADMIN LOGIN ===== -->
+    <section id="view-admin-login" class="view">
+        <div class="container">
+            <div class="auth-wrap">
+                <div class="auth-card">
+                    <div class="auth-icon">🔐</div>
+                    <h2>Admin Access</h2>
+                    <p>Enter your password to manage Baiday Studio</p>
+                    <form onsubmit="Admin.login(event)">
+                        <div class="form-group">
+                            <label for="admin-pw">Password</label>
+                            <input type="password" id="admin-pw" class="form-input" placeholder="Enter admin password"
+                                required>
+                        </div>
+                        <div class="error-msg hidden" id="admin-error">Incorrect password. Try again.</div>
+                        <button type="submit" class="btn btn-primary full-width" style="margin-top:1rem">Login</button>
+                    </form>
+                    <p class="auth-hint">Default password: <strong>admin123</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== VIEW: ADMIN DASHBOARD ===== -->
+    <section id="view-admin-dashboard" class="view">
+        <div class="admin-layout">
+            <aside class="admin-sidebar">
+                <div class="admin-brand"><span>🎂</span><span>Baiday Studio</span></div>
+                <nav class="admin-nav">
+                    <a href="#" class="admin-link active" data-tab="overview"
+                        onclick="Admin.tab('overview',this);return false;"><span>📊</span>Overview</a>
+                    <a href="#" class="admin-link" data-tab="orders"
+                        onclick="Admin.tab('orders',this);return false;"><span>📋</span>Orders<span class="badge"
+                            id="orders-badge"></span></a>
+                    <a href="#" class="admin-link" data-tab="templates"
+                        onclick="Admin.tab('templates',this);return false;"><span>🎨</span>Templates</a>
+                    <a href="#" class="admin-link" data-tab="settings"
+                        onclick="Admin.tab('settings',this);return false;"><span>⚙️</span>Settings</a>
+                </nav>
+                <button class="btn btn-ghost admin-logout" onclick="Admin.logout()">🚪 Logout</button>
+            </aside>
+            <main class="admin-main">
+                <!-- OVERVIEW -->
+                <div class="admin-tab active" id="tab-overview">
+                    <h2>Dashboard</h2>
+                    <div class="analytics-grid" id="analytics-grid"></div>
+                    <div class="chart-row">
+                        <div class="chart-card">
+                            <h3>Orders – Last 7 Days</h3><canvas id="orders-chart" width="520" height="180"></canvas>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Popular Templates</h3>
+                            <div id="popular-list"></div>
+                        </div>
+                    </div>
+                    <div class="recent-card">
+                        <h3>Recent Orders</h3>
+                        <div id="recent-orders"></div>
+                    </div>
+                </div>
+                <!-- ORDERS -->
+                <div class="admin-tab" id="tab-orders">
+                    <div class="tab-head">
+                        <h2>Customer Orders</h2>
+                        <select class="form-input sel-sm" id="order-filter" onchange="Admin.filterOrders()">
+                            <option value="all">All Orders</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                    </div>
+                    <div id="orders-list"></div>
+                </div>
+                <!-- TEMPLATES -->
+                <div class="admin-tab" id="tab-templates">
+                    <div class="tab-head">
+                        <h2>Template Management</h2><button class="btn btn-primary" onclick="Admin.openModal()">+ Upload
+                            Template</button>
+                    </div>
+                    <div class="admin-tmpl-grid" id="admin-tmpl-grid"></div>
+                </div>
+                <!-- SETTINGS -->
+                <div class="admin-tab" id="tab-settings">
+                    <h2>Settings</h2>
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <h3>🔐 Change Password</h3>
+                            <form onsubmit="Admin.changePassword(event)">
+                                <div class="form-group"><label>Current Password</label><input type="password"
+                                        id="cur-pw" class="form-input" required></div>
+                                <div class="form-group"><label>New Password</label><input type="password" id="new-pw"
+                                        class="form-input" required></div>
+                                <div class="form-group"><label>Confirm Password</label><input type="password"
+                                        id="cfg-pw" class="form-input" required></div>
+                                <button type="submit" class="btn btn-primary">Update Password</button>
+                            </form>
+                        </div>
+                        <div class="settings-card">
+                            <h3>📧 Email Notifications</h3>
+                            <p class="settings-desc">Set up EmailJS to get email alerts when new orders arrive.</p>
+                            <div class="form-group"><label>EmailJS Service ID</label><input type="text" id="ejs-service"
+                                    class="form-input" placeholder="service_xxxxxxx"></div>
+                            <div class="form-group"><label>EmailJS Template ID</label><input type="text"
+                                    id="ejs-template" class="form-input" placeholder="template_xxxxxxx"></div>
+                            <div class="form-group"><label>EmailJS Public Key</label><input type="text" id="ejs-key"
+                                    class="form-input" placeholder="YOUR_PUBLIC_KEY"></div>
+                            <div class="form-group"><label>Admin Email</label><input type="email" id="admin-email"
+                                    class="form-input" placeholder="your@email.com"></div>
+                            <button class="btn btn-primary" onclick="Admin.saveEmail()">Save Settings</button>
+                            <button class="btn btn-ghost" onclick="Admin.testEmail()" style="margin-left:.5rem">Send
+                                Test</button>
+                        </div>
+                        <div class="settings-card">
+                            <h3>🏢 Business Info</h3>
+                            <div class="form-group"><label>Business Name</label><input type="text" id="biz-name"
+                                    class="form-input" placeholder="Your Business Name"></div>
+                            <div class="form-group"><label>Tagline</label><input type="text" id="biz-tag"
+                                    class="form-input" placeholder="Your tagline here"></div>
+                            <button class="btn btn-primary" onclick="Admin.saveBiz()">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Upload Template Modal -->
+        <div class="modal hidden" id="upload-modal">
+            <div class="modal-backdrop" onclick="Admin.closeModal()"></div>
+            <div class="modal-box">
+                <button class="modal-close" onclick="Admin.closeModal()">✕</button>
+                <h3>Upload New Template</h3>
+                <div class="form-group"><label>Template Name</label><input type="text" id="tmpl-name" class="form-input"
+                        placeholder="e.g., Golden Sunrise"></div>
+                <div class="form-group">
+                    <label>Template Image (600×800 recommended)</label>
+                    <div class="upload-area" onclick="document.getElementById('tmpl-file').click()"
+                        style="height:120px">
+                        <div>
+                            <div class="upload-icon">🖼️</div>
+                            <p>Click to select image</p>
+                        </div>
+                    </div>
+                    <input type="file" id="tmpl-file" accept="image/*" class="hidden"
+                        onchange="Admin.previewTmpl(event)">
+                </div>
+                <img id="tmpl-preview" class="hidden" style="width:100%;border-radius:8px;margin-bottom:1rem">
+                <div class="form-group">
+                    <label>Photo Position</label>
+                    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.5rem">
+                        <label class="radio-label"><input type="radio" name="ppos" value="top-center" checked> Top
+                            Center</label>
+                        <label class="radio-label"><input type="radio" name="ppos" value="center"> Center</label>
+                        <label class="radio-label"><input type="radio" name="ppos" value="top-left"> Top Left</label>
+                    </div>
+                </div>
+                <div style="display:flex;gap:1rem;justify-content:flex-end;margin-top:1.5rem">
+                    <button class="btn btn-ghost" onclick="Admin.closeModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="Admin.saveTmpl()">Upload Template</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Detail Modal -->
+        <div class="modal hidden" id="order-modal">
+            <div class="modal-backdrop" onclick="Admin.closeOrderModal()"></div>
+            <div class="modal-box">
+                <button class="modal-close" onclick="Admin.closeOrderModal()">✕</button>
+                <h3>Order Details</h3>
+                <div id="order-detail"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== WISH GENERATOR MODAL ===== -->
+    <div class="modal hidden" id="wish-modal">
+        <div class="modal-backdrop" onclick="App.closeWishModal()"></div>
+        <div class="modal-box modal-box-lg">
+            <button class="modal-close" onclick="App.closeWishModal()">✕</button>
+            <h3>✨ Wish Generator</h3>
+            <p style="color:var(--text-2);font-size:.9rem;margin-bottom:1.5rem">Pick a relationship and tone to generate
+                a perfect birthday message.</p>
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label>Relationship</label>
+                    <select id="wish-rel" class="form-input" onchange="App.previewWish()"></select>
+                </div>
+                <div class="form-group">
+                    <label>Tone</label>
+                    <select id="wish-tone" class="form-input" onchange="App.previewWish()"></select>
+                </div>
+            </div>
+            <div class="wish-preview" id="wish-preview"></div>
+            <div style="display:flex;gap:1rem;margin-top:1.2rem;flex-wrap:wrap">
+                <button class="btn btn-ghost" onclick="App.nextWish()">🔄 Another</button>
+                <button class="btn btn-primary" onclick="App.applyWish()" style="flex:1">✅ Use This Wish</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== DOWNLOAD QUALITY MODAL ===== -->
+    <div class="modal hidden" id="dl-modal">
+        <div class="modal-backdrop" onclick="App.closeDownloadModal()"></div>
+        <div class="modal-box">
+            <button class="modal-close" onclick="App.closeDownloadModal()">✕</button>
+            <h3>⬇️ Download Flyer</h3>
+            <p style="color:var(--text-2);font-size:.9rem;margin-bottom:1.5rem">Choose your preferred format and
+                quality.</p>
+            <div class="dl-options">
+                <div class="dl-option" onclick="App.download('png', 1)">
+                    <div class="dl-icon">🖼️</div>
+                    <h4>PNG – Lossless</h4>
+                    <p>Best for printing. Largest file size.</p>
+                </div>
+                <div class="dl-option" onclick="App.download('jpeg', 0.95)">
+                    <div class="dl-icon">⭐</div>
+                    <h4>JPEG – High Quality</h4>
+                    <p>Great quality, smaller file.</p>
+                </div>
+                <div class="dl-option" onclick="App.download('jpeg', 0.72)">
+                    <div class="dl-icon">📱</div>
+                    <h4>JPEG – Standard</h4>
+                    <p>Balanced for sharing online.</p>
+                </div>
+                <div class="dl-option" onclick="App.download('jpeg', 0.45)">
+                    <div class="dl-icon">💬</div>
+                    <h4>JPEG – Compressed</h4>
+                    <p>Smallest size for messaging apps.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast hidden" id="toast"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Baiday Studio – All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- BG Removal via ESM -->
+    <script type="module">
+        try {
+            const { removeBackground } = await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.4.5/dist/lib.esm.min.js');
+            window._bgRemoval = removeBackground;
+        } catch (e) { console.warn('BG removal not loaded', e); }
+    </script>
+
+    <script src="js/templates.js"></script>
+    <script src="js/wishes.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
